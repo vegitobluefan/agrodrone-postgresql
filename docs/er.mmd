@@ -1,0 +1,140 @@
+erDiagram
+    action_task {
+        bigint task_id PK
+        text task_code UK
+        timestamptz created_at
+        bigint created_by FK
+        bigint action_type_id FK
+        text urgency
+        date due_date
+        text status
+        date closed_on "NULL"
+        text result_note "NULL"
+    }
+    action_type {
+        bigint action_type_id PK
+        text name UK
+    }
+    agronomist {
+        bigint agronomist_id PK
+        text full_name UK
+    }
+    crop {
+        bigint crop_id PK
+        text name UK
+    }
+    drone {
+        bigint drone_id PK
+        text drone_code UK
+        text model_name
+        text status
+    }
+    drone_maintenance {
+        bigint maintenance_id PK
+        bigint drone_id FK
+        date performed_on
+        text work_type
+        text notes "NULL"
+        text performed_by
+    }
+    farm {
+        bigint farm_id PK
+        text name UK
+    }
+    field {
+        bigint field_id PK
+        text field_code UK
+        text name
+        text contour_name
+        bigint farm_id FK
+        bigint crop_id FK
+        numeric(8_2) area_ha
+    }
+    field_zone {
+        bigint zone_id PK
+        bigint field_id FK
+        text zone_code
+        numeric(8_2) area_ha
+    }
+    flight {
+        bigint flight_id PK
+        text flight_code UK
+        text log_no UK
+        bigint field_id FK
+        bigint drone_id FK
+        bigint pilot_id FK
+        text route_code
+        smallint shift_no
+        timestamptz start_ts
+        timestamptz end_ts "NULL"
+        text status
+        text dispatcher_note "NULL"
+    }
+    ground_inspection {
+        bigint inspection_id PK
+        text act_code UK
+        bigint field_id FK
+        bigint agronomist_id FK
+        date inspection_date
+        text growth_phase
+        numeric soil_moisture_pct
+        text condition
+        text recommendation
+        bigint related_flight_id FK "NULL"
+    }
+    image_record {
+        bigint image_id PK
+        bigint flight_id FK
+        smallint frame_no
+        text file_path UK
+        timestamptz captured_at
+    }
+    issue_type {
+        bigint issue_type_id PK
+        text name UK
+        boolean is_problem
+    }
+    observation {
+        bigint observation_id PK
+        bigint image_id FK
+        bigint zone_id FK
+        bigint issue_type_id FK
+        numeric ndvi
+        text quality
+        text control_priority
+    }
+    pilot {
+        bigint pilot_id PK
+        text full_name UK
+    }
+    task_observation {
+        bigint task_id PK, FK
+        bigint observation_id PK, FK
+    }
+    task_status_history {
+        bigint history_id PK
+        bigint task_id FK
+        text old_status "NULL"
+        text new_status
+        timestamptz changed_at
+        text changed_by
+    }
+    action_task ||--o{ task_observation : "task_id → task_id"
+    action_task ||..o{ task_status_history : "task_id → task_id"
+    action_type ||..o{ action_task : "action_type_id → action_type_id"
+    agronomist ||..o{ action_task : "created_by → agronomist_id"
+    agronomist ||..o{ ground_inspection : "agronomist_id → agronomist_id"
+    crop ||..o{ field : "crop_id → crop_id"
+    drone ||..o{ drone_maintenance : "drone_id → drone_id"
+    drone ||..o{ flight : "drone_id → drone_id"
+    farm ||..o{ field : "farm_id → farm_id"
+    field ||..o{ field_zone : "field_id → field_id"
+    field ||..o{ flight : "field_id → field_id"
+    field ||..o{ ground_inspection : "field_id → field_id"
+    field_zone ||..o{ observation : "zone_id → zone_id"
+    flight |o..o{ ground_inspection : "related_flight_id → flight_id"
+    flight ||..o{ image_record : "flight_id → flight_id"
+    image_record ||..o{ observation : "image_id → image_id"
+    issue_type ||..o{ observation : "issue_type_id → issue_type_id"
+    observation ||--o{ task_observation : "observation_id → observation_id"
+    pilot ||..o{ flight : "pilot_id → pilot_id"

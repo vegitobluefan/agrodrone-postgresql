@@ -1,0 +1,89 @@
+erDiagram
+    action_task {
+        bigint task_id PK
+        bigint created_by FK
+        bigint action_type_id FK
+    }
+    action_type {
+        bigint action_type_id PK
+    }
+    agronomist {
+        bigint agronomist_id PK
+    }
+    crop {
+        bigint crop_id PK
+    }
+    drone {
+        bigint drone_id PK
+    }
+    drone_maintenance {
+        bigint maintenance_id PK
+        bigint drone_id FK
+    }
+    farm {
+        bigint farm_id PK
+    }
+    field {
+        bigint field_id PK
+        bigint farm_id FK
+        bigint crop_id FK
+    }
+    field_zone {
+        bigint zone_id PK
+        bigint field_id FK
+    }
+    flight {
+        bigint flight_id PK
+        bigint field_id FK
+        bigint drone_id FK
+        bigint pilot_id FK
+    }
+    ground_inspection {
+        bigint inspection_id PK
+        bigint field_id FK
+        bigint agronomist_id FK
+        bigint related_flight_id FK "NULL"
+    }
+    image_record {
+        bigint image_id PK
+        bigint flight_id FK
+    }
+    issue_type {
+        bigint issue_type_id PK
+    }
+    observation {
+        bigint observation_id PK
+        bigint image_id FK
+        bigint zone_id FK
+        bigint issue_type_id FK
+    }
+    pilot {
+        bigint pilot_id PK
+    }
+    task_observation {
+        bigint task_id PK, FK
+        bigint observation_id PK, FK
+    }
+    task_status_history {
+        bigint history_id PK
+        bigint task_id FK
+    }
+    action_task ||--o{ task_observation : "task_id → task_id"
+    action_task ||..o{ task_status_history : "task_id → task_id"
+    action_type ||..o{ action_task : "action_type_id → action_type_id"
+    agronomist ||..o{ action_task : "created_by → agronomist_id"
+    agronomist ||..o{ ground_inspection : "agronomist_id → agronomist_id"
+    crop ||..o{ field : "crop_id → crop_id"
+    drone ||..o{ drone_maintenance : "drone_id → drone_id"
+    drone ||..o{ flight : "drone_id → drone_id"
+    farm ||..o{ field : "farm_id → farm_id"
+    field ||..o{ field_zone : "field_id → field_id"
+    field ||..o{ flight : "field_id → field_id"
+    field ||..o{ ground_inspection : "field_id → field_id"
+    field_zone ||..o{ observation : "zone_id → zone_id"
+    flight |o..o{ ground_inspection : "related_flight_id → flight_id"
+    flight ||..o{ image_record : "flight_id → flight_id"
+    image_record ||..o{ observation : "image_id → image_id"
+    issue_type ||..o{ observation : "issue_type_id → issue_type_id"
+    observation ||--o{ task_observation : "observation_id → observation_id"
+    pilot ||..o{ flight : "pilot_id → pilot_id"

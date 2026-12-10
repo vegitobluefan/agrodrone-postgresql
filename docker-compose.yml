@@ -1,0 +1,27 @@
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+      PGCLIENTENCODING: UTF8
+      PGTZ: UTC
+      AGRO_ADMIN_PASSWORD: ${AGRO_ADMIN_PASSWORD:?set AGRO_ADMIN_PASSWORD in .env}
+      AGRO_AGRONOMIST_PASSWORD: ${AGRO_AGRONOMIST_PASSWORD:?set AGRO_AGRONOMIST_PASSWORD in .env}
+      AGRO_ENGINEER_PASSWORD: ${AGRO_ENGINEER_PASSWORD:?set AGRO_ENGINEER_PASSWORD in .env}
+      AGRO_OPERATOR_PASSWORD: ${AGRO_OPERATOR_PASSWORD:?set AGRO_OPERATOR_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${PGPORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - .:/project:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1778 949" width="1778" height="949" role="img">
+  <title>Агродрон — схема PostgreSQL</title>
+  <desc>ER-диаграмма из каталога PostgreSQL. Связи подписаны кратностями и FK.</desc>
+  <style>
+        .title {font:700 29px sans-serif;fill:#12372a}
+        .legend {font:15px sans-serif;fill:#294d40}
+        .name {font:700 16px monospace;fill:#fff}
+        .attribute {font:13px monospace;fill:#163a2e}
+        .optional {fill:#566b61}
+        .edge {fill:none;stroke-width:1.55;opacity:.73}
+        .cardinality {font:700 11px sans-serif;paint-order:stroke;stroke:#f5f8f6;stroke-width:3}
+    </style>
+  <rect x="0" y="0" width="1778" height="949" fill="#f5f8f6" />
+  <text class="title" x="35" y="47">Агродрон — схема PostgreSQL</text>
+  <text class="legend" x="36" y="75">PK — первичный ключ · FK — внешний ключ · UK — уникальность · кратности указаны на концах связей</text>
+  <g data-fk="task_observation_task_id_fkey" data-parent="action_task" data-child="task_observation" data-columns="task_id" data-parent-columns="task_id" data-parent-count="1" data-child-count="0..*">
+    <title>action_task ||--o{ task_observation : "task_id → task_id"</title>
+    <path d="M 1742 279 C 1783 279, 1783 128, 1742 128" stroke="#a14757" class="edge" />
+  </g>
+  <g data-fk="task_status_history_task_id_fkey" data-parent="action_task" data-child="task_status_history" data-columns="task_id" data-parent-columns="task_id" data-parent-count="1" data-child-count="0..*">
+    <title>action_task ||..o{ task_status_history : "task_id → task_id"</title>
+    <path d="M 1742 293 C 1787 293, 1787 741, 1742 741" stroke="#a14757" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="action_task_action_type_id_fkey" data-parent="action_type" data-child="action_task" data-columns="action_type_id" data-parent-columns="action_type_id" data-parent-count="1" data-child-count="0..*">
+    <title>action_type ||..o{ action_task : "action_type_id → action_type_id"</title>
+    <path d="M 1742 590 C 1783 590, 1783 307, 1742 307" stroke="#a14757" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="action_task_created_by_fkey" data-parent="agronomist" data-child="action_task" data-columns="created_by" data-parent-columns="agronomist_id" data-parent-count="1" data-child-count="0..*">
+    <title>agronomist ||..o{ action_task : "created_by → agronomist_id"</title>
+    <path d="M 1384 550 C 1426.0 550, 1426.0 279, 1468 279" stroke="#745298" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="ground_inspection_agronomist_id_fkey" data-parent="agronomist" data-child="ground_inspection" data-columns="agronomist_id" data-parent-columns="agronomist_id" data-parent-count="1" data-child-count="0..*">
+    <title>agronomist ||..o{ ground_inspection : "agronomist_id → agronomist_id"</title>
+    <path d="M 1110 550 C 1068.0 550, 1068.0 530, 1026 530" stroke="#745298" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="field_crop_id_fkey" data-parent="crop" data-child="field" data-columns="crop_id" data-parent-columns="crop_id" data-parent-count="1" data-child-count="0..*">
+    <title>crop ||..o{ field : "crop_id → crop_id"</title>
+    <path d="M 310 279 C 352.0 279, 352.0 128, 394 128" stroke="#267258" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="drone_maintenance_drone_id_fkey" data-parent="drone" data-child="drone_maintenance" data-columns="drone_id" data-parent-columns="drone_id" data-parent-count="1" data-child-count="0..*">
+    <title>drone ||..o{ drone_maintenance : "drone_id → drone_id"</title>
+    <path d="M 310 581 C 352.0 581, 352.0 730, 394 730" stroke="#267258" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="flight_drone_id_fkey" data-parent="drone" data-child="flight" data-columns="drone_id" data-parent-columns="drone_id" data-parent-count="1" data-child-count="0..*">
+    <title>drone ||..o{ flight : "drone_id → drone_id"</title>
+    <path d="M 310 595 C 352.0 595, 352.0 379, 394 379" stroke="#267258" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="field_farm_id_fkey" data-parent="farm" data-child="field" data-columns="farm_id" data-parent-columns="farm_id" data-parent-count="1" data-child-count="0..*">
+    <title>farm ||..o{ field : "farm_id → farm_id"</title>
+    <path d="M 310 128 C 352.0 128, 352.0 142, 394 142" stroke="#267258" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="field_zone_field_id_fkey" data-parent="field" data-child="field_zone" data-columns="field_id" data-parent-columns="field_id" data-parent-count="1" data-child-count="0..*">
+    <title>field ||..o{ field_zone : "field_id → field_id"</title>
+    <path d="M 668 128 C 710.0 128, 710.0 128, 752 128" stroke="#4060a0" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="flight_field_id_fkey" data-parent="field" data-child="flight" data-columns="field_id" data-parent-columns="field_id" data-parent-count="1" data-child-count="0..*">
+    <title>field ||..o{ flight : "field_id → field_id"</title>
+    <path d="M 668 142 C 713 142, 713 379, 668 379" stroke="#4060a0" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="ground_inspection_field_id_fkey" data-parent="field" data-child="ground_inspection" data-columns="field_id" data-parent-columns="field_id" data-parent-count="1" data-child-count="0..*">
+    <title>field ||..o{ ground_inspection : "field_id → field_id"</title>
+    <path d="M 668 156 C 710.0 156, 710.0 530, 752 530" stroke="#4060a0" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="observation_zone_id_fkey" data-parent="field_zone" data-child="observation" data-columns="zone_id" data-parent-columns="zone_id" data-parent-count="1" data-child-count="0..*">
+    <title>field_zone ||..o{ observation : "zone_id → zone_id"</title>
+    <path d="M 1026 128 C 1068.0 128, 1068.0 299, 1110 299" stroke="#8e5626" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="ground_inspection_related_flight_id_fkey" data-parent="flight" data-child="ground_inspection" data-columns="related_flight_id" data-parent-columns="flight_id" data-parent-count="0..1" data-child-count="0..*">
+    <title>flight |o..o{ ground_inspection : "related_flight_id → flight_id"</title>
+    <path d="M 668 393 C 710.0 393, 710.0 544, 752 544" stroke="#4060a0" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="image_record_flight_id_fkey" data-parent="flight" data-child="image_record" data-columns="flight_id" data-parent-columns="flight_id" data-parent-count="1" data-child-count="0..*">
+    <title>flight ||..o{ image_record : "flight_id → flight_id"</title>
+    <path d="M 668 407 C 710.0 407, 710.0 319, 752 319" stroke="#4060a0" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="observation_image_id_fkey" data-parent="image_record" data-child="observation" data-columns="image_id" data-parent-columns="image_id" data-parent-count="1" data-child-count="0..*">
+    <title>image_record ||..o{ observation : "image_id → image_id"</title>
+    <path d="M 1026 319 C 1068.0 319, 1068.0 313, 1110 313" stroke="#8e5626" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="observation_issue_type_id_fkey" data-parent="issue_type" data-child="observation" data-columns="issue_type_id" data-parent-columns="issue_type_id" data-parent-count="1" data-child-count="0..*">
+    <title>issue_type ||..o{ observation : "issue_type_id → issue_type_id"</title>
+    <path d="M 1384 128 C 1425 128, 1425 299, 1384 299" stroke="#745298" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-fk="task_observation_observation_id_fkey" data-parent="observation" data-child="task_observation" data-columns="observation_id" data-parent-columns="observation_id" data-parent-count="1" data-child-count="0..*">
+    <title>observation ||--o{ task_observation : "observation_id → observation_id"</title>
+    <path d="M 1384 313 C 1426.0 313, 1426.0 128, 1468 128" stroke="#745298" class="edge" />
+  </g>
+  <g data-fk="flight_pilot_id_fkey" data-parent="pilot" data-child="flight" data-columns="pilot_id" data-parent-columns="pilot_id" data-parent-count="1" data-child-count="0..*">
+    <title>pilot ||..o{ flight : "pilot_id → pilot_id"</title>
+    <path d="M 310 430 C 352.0 430, 352.0 393, 394 393" stroke="#267258" class="edge" stroke-dasharray="5 3" />
+  </g>
+  <g data-table="farm">
+    <rect x="36" y="105" width="274" height="85" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="36" y="105" width="274" height="32" rx="7" fill="#267258" />
+    <text class="name" x="47" y="126">farm</text>
+    <text x="47" y="157" class="attribute" data-column="farm_id">farm_id  bigint<tspan x="301" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="47" y="177" class="attribute" data-column="name">name  text<tspan x="301" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+  </g>
+  <g data-table="crop">
+    <rect x="36" y="256" width="274" height="85" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="36" y="256" width="274" height="32" rx="7" fill="#267258" />
+    <text class="name" x="47" y="277">crop</text>
+    <text x="47" y="308" class="attribute" data-column="crop_id">crop_id  bigint<tspan x="301" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="47" y="328" class="attribute" data-column="name">name  text<tspan x="301" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+  </g>
+  <g data-table="pilot">
+    <rect x="36" y="407" width="274" height="85" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="36" y="407" width="274" height="32" rx="7" fill="#267258" />
+    <text class="name" x="47" y="428">pilot</text>
+    <text x="47" y="459" class="attribute" data-column="pilot_id">pilot_id  bigint<tspan x="301" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="47" y="479" class="attribute" data-column="full_name">full_name  text<tspan x="301" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+  </g>
+  <g data-table="drone">
+    <rect x="36" y="558" width="274" height="125" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="36" y="558" width="274" height="32" rx="7" fill="#267258" />
+    <text class="name" x="47" y="579">drone</text>
+    <text x="47" y="610" class="attribute" data-column="drone_id">drone_id  bigint<tspan x="301" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="47" y="630" class="attribute" data-column="drone_code">drone_code  text<tspan x="301" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="47" y="650" class="attribute" data-column="model_name">model_name  text</text>
+    <text x="47" y="670" class="attribute" data-column="status">status  text</text>
+  </g>
+  <g data-table="field">
+    <rect x="394" y="105" width="274" height="185" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="394" y="105" width="274" height="32" rx="7" fill="#4060a0" />
+    <text class="name" x="405" y="126">field</text>
+    <text x="405" y="157" class="attribute" data-column="field_id">field_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="405" y="177" class="attribute" data-column="field_code">field_code  text<tspan x="659" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="405" y="197" class="attribute" data-column="name">name  text</text>
+    <text x="405" y="217" class="attribute" data-column="contour_name">contour_name  text</text>
+    <text x="405" y="237" class="attribute" data-column="farm_id">farm_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="405" y="257" class="attribute" data-column="crop_id">crop_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="405" y="277" class="attribute" data-column="area_ha">area_ha  numeric(8,2)</text>
+  </g>
+  <g data-table="flight">
+    <rect x="394" y="356" width="274" height="285" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="394" y="356" width="274" height="32" rx="7" fill="#4060a0" />
+    <text class="name" x="405" y="377">flight</text>
+    <text x="405" y="408" class="attribute" data-column="flight_id">flight_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="405" y="428" class="attribute" data-column="flight_code">flight_code  text<tspan x="659" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="405" y="448" class="attribute" data-column="log_no">log_no  text<tspan x="659" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="405" y="468" class="attribute" data-column="field_id">field_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="405" y="488" class="attribute" data-column="drone_id">drone_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="405" y="508" class="attribute" data-column="pilot_id">pilot_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="405" y="528" class="attribute" data-column="route_code">route_code  text</text>
+    <text x="405" y="548" class="attribute" data-column="shift_no">shift_no  smallint</text>
+    <text x="405" y="568" class="attribute" data-column="start_ts">start_ts  timestamptz</text>
+    <text x="405" y="588" class="attribute optional" data-column="end_ts">end_ts  timestamptz</text>
+    <text x="405" y="608" class="attribute" data-column="status">status  text</text>
+    <text x="405" y="628" class="attribute optional" data-column="dispatcher_note">dispatcher_note  text</text>
+  </g>
+  <g data-table="drone_maintenance">
+    <rect x="394" y="707" width="274" height="165" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="394" y="707" width="274" height="32" rx="7" fill="#4060a0" />
+    <text class="name" x="405" y="728">drone_maintenance</text>
+    <text x="405" y="759" class="attribute" data-column="maintenance_id">maintenance_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="405" y="779" class="attribute" data-column="drone_id">drone_id  bigint<tspan x="659" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="405" y="799" class="attribute" data-column="performed_on">performed_on  date</text>
+    <text x="405" y="819" class="attribute" data-column="work_type">work_type  text</text>
+    <text x="405" y="839" class="attribute optional" data-column="notes">notes  text</text>
+    <text x="405" y="859" class="attribute" data-column="performed_by">performed_by  text</text>
+  </g>
+  <g data-table="field_zone">
+    <rect x="752" y="105" width="274" height="125" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="752" y="105" width="274" height="32" rx="7" fill="#8e5626" />
+    <text class="name" x="763" y="126">field_zone</text>
+    <text x="763" y="157" class="attribute" data-column="zone_id">zone_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="763" y="177" class="attribute" data-column="field_id">field_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="763" y="197" class="attribute" data-column="zone_code">zone_code  text</text>
+    <text x="763" y="217" class="attribute" data-column="area_ha">area_ha  numeric(8,2)</text>
+  </g>
+  <g data-table="image_record">
+    <rect x="752" y="296" width="274" height="145" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="752" y="296" width="274" height="32" rx="7" fill="#8e5626" />
+    <text class="name" x="763" y="317">image_record</text>
+    <text x="763" y="348" class="attribute" data-column="image_id">image_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="763" y="368" class="attribute" data-column="flight_id">flight_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="763" y="388" class="attribute" data-column="frame_no">frame_no  smallint</text>
+    <text x="763" y="408" class="attribute" data-column="file_path">file_path  text<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="763" y="428" class="attribute" data-column="captured_at">captured_at  timestamptz</text>
+  </g>
+  <g data-table="ground_inspection">
+    <rect x="752" y="507" width="274" height="245" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="752" y="507" width="274" height="32" rx="7" fill="#8e5626" />
+    <text class="name" x="763" y="528">ground_inspection</text>
+    <text x="763" y="559" class="attribute" data-column="inspection_id">inspection_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="763" y="579" class="attribute" data-column="act_code">act_code  text<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="763" y="599" class="attribute" data-column="field_id">field_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="763" y="619" class="attribute" data-column="agronomist_id">agronomist_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="763" y="639" class="attribute" data-column="inspection_date">inspection_date  date</text>
+    <text x="763" y="659" class="attribute" data-column="growth_phase">growth_phase  text</text>
+    <text x="763" y="679" class="attribute" data-column="soil_moisture_pct">soil_moisture_pct  numeric</text>
+    <text x="763" y="699" class="attribute" data-column="condition">condition  text</text>
+    <text x="763" y="719" class="attribute" data-column="recommendation">recommendation  text</text>
+    <text x="763" y="739" class="attribute optional" data-column="related_flight_id">related_flight_id  bigint<tspan x="1017" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+  </g>
+  <g data-table="issue_type">
+    <rect x="1110" y="105" width="274" height="105" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="1110" y="105" width="274" height="32" rx="7" fill="#745298" />
+    <text class="name" x="1121" y="126">issue_type</text>
+    <text x="1121" y="157" class="attribute" data-column="issue_type_id">issue_type_id  bigint<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="1121" y="177" class="attribute" data-column="name">name  text<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="1121" y="197" class="attribute" data-column="is_problem">is_problem  boolean</text>
+  </g>
+  <g data-table="observation">
+    <rect x="1110" y="276" width="274" height="185" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="1110" y="276" width="274" height="32" rx="7" fill="#745298" />
+    <text class="name" x="1121" y="297">observation</text>
+    <text x="1121" y="328" class="attribute" data-column="observation_id">observation_id  bigint<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="1121" y="348" class="attribute" data-column="image_id">image_id  bigint<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="1121" y="368" class="attribute" data-column="zone_id">zone_id  bigint<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="1121" y="388" class="attribute" data-column="issue_type_id">issue_type_id  bigint<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="1121" y="408" class="attribute" data-column="ndvi">ndvi  numeric</text>
+    <text x="1121" y="428" class="attribute" data-column="quality">quality  text</text>
+    <text x="1121" y="448" class="attribute" data-column="control_priority">control_priority  text</text>
+  </g>
+  <g data-table="agronomist">
+    <rect x="1110" y="527" width="274" height="85" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="1110" y="527" width="274" height="32" rx="7" fill="#745298" />
+    <text class="name" x="1121" y="548">agronomist</text>
+    <text x="1121" y="579" class="attribute" data-column="agronomist_id">agronomist_id  bigint<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="1121" y="599" class="attribute" data-column="full_name">full_name  text<tspan x="1375" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+  </g>
+  <g data-table="task_observation">
+    <rect x="1468" y="105" width="274" height="85" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="1468" y="105" width="274" height="32" rx="7" fill="#a14757" />
+    <text class="name" x="1479" y="126">task_observation</text>
+    <text x="1479" y="157" class="attribute" data-column="task_id">task_id  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">PK FK</tspan>
+    </text>
+    <text x="1479" y="177" class="attribute" data-column="observation_id">observation_id  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">PK FK</tspan>
+    </text>
+  </g>
+  <g data-table="action_task">
+    <rect x="1468" y="256" width="274" height="245" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="1468" y="256" width="274" height="32" rx="7" fill="#a14757" />
+    <text class="name" x="1479" y="277">action_task</text>
+    <text x="1479" y="308" class="attribute" data-column="task_id">task_id  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="1479" y="328" class="attribute" data-column="task_code">task_code  text<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+    <text x="1479" y="348" class="attribute" data-column="created_at">created_at  timestamptz</text>
+    <text x="1479" y="368" class="attribute" data-column="created_by">created_by  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="1479" y="388" class="attribute" data-column="action_type_id">action_type_id  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="1479" y="408" class="attribute" data-column="urgency">urgency  text</text>
+    <text x="1479" y="428" class="attribute" data-column="due_date">due_date  date</text>
+    <text x="1479" y="448" class="attribute" data-column="status">status  text</text>
+    <text x="1479" y="468" class="attribute optional" data-column="closed_on">closed_on  date</text>
+    <text x="1479" y="488" class="attribute optional" data-column="result_note">result_note  text</text>
+  </g>
+  <g data-table="action_type">
+    <rect x="1468" y="567" width="274" height="85" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="1468" y="567" width="274" height="32" rx="7" fill="#a14757" />
+    <text class="name" x="1479" y="588">action_type</text>
+    <text x="1479" y="619" class="attribute" data-column="action_type_id">action_type_id  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="1479" y="639" class="attribute" data-column="name">name  text<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">UK</tspan>
+    </text>
+  </g>
+  <g data-table="task_status_history">
+    <rect x="1468" y="718" width="274" height="165" rx="7" fill="#ffffff" stroke="#c6d9cd" />
+    <rect x="1468" y="718" width="274" height="32" rx="7" fill="#a14757" />
+    <text class="name" x="1479" y="739">task_status_history</text>
+    <text x="1479" y="770" class="attribute" data-column="history_id">history_id  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">PK</tspan>
+    </text>
+    <text x="1479" y="790" class="attribute" data-column="task_id">task_id  bigint<tspan x="1733" text-anchor="end" fill="#406957" font-size="11">FK</tspan>
+    </text>
+    <text x="1479" y="810" class="attribute optional" data-column="old_status">old_status  text</text>
+    <text x="1479" y="830" class="attribute" data-column="new_status">new_status  text</text>
+    <text x="1479" y="850" class="attribute" data-column="changed_at">changed_at  timestamptz</text>
+    <text x="1479" y="870" class="attribute" data-column="changed_by">changed_by  text</text>
+  </g>
+  <text x="1747" y="275" class="cardinality" text-anchor="start" fill="#a14757">1</text>
+  <text x="1747" y="124" class="cardinality" text-anchor="start" fill="#a14757">0..*</text>
+  <text x="1747" y="289" class="cardinality" text-anchor="start" fill="#a14757">1</text>
+  <text x="1747" y="737" class="cardinality" text-anchor="start" fill="#a14757">0..*</text>
+  <text x="1747" y="586" class="cardinality" text-anchor="start" fill="#a14757">1</text>
+  <text x="1747" y="303" class="cardinality" text-anchor="start" fill="#a14757">0..*</text>
+  <text x="1389" y="546" class="cardinality" text-anchor="start" fill="#745298">1</text>
+  <text x="1463" y="275" class="cardinality" text-anchor="end" fill="#745298">0..*</text>
+  <text x="1105" y="546" class="cardinality" text-anchor="end" fill="#745298">1</text>
+  <text x="1031" y="526" class="cardinality" text-anchor="start" fill="#745298">0..*</text>
+  <text x="315" y="275" class="cardinality" text-anchor="start" fill="#267258">1</text>
+  <text x="389" y="124" class="cardinality" text-anchor="end" fill="#267258">0..*</text>
+  <text x="315" y="577" class="cardinality" text-anchor="start" fill="#267258">1</text>
+  <text x="389" y="726" class="cardinality" text-anchor="end" fill="#267258">0..*</text>
+  <text x="315" y="591" class="cardinality" text-anchor="start" fill="#267258">1</text>
+  <text x="389" y="375" class="cardinality" text-anchor="end" fill="#267258">0..*</text>
+  <text x="315" y="124" class="cardinality" text-anchor="start" fill="#267258">1</text>
+  <text x="389" y="138" class="cardinality" text-anchor="end" fill="#267258">0..*</text>
+  <text x="673" y="124" class="cardinality" text-anchor="start" fill="#4060a0">1</text>
+  <text x="747" y="124" class="cardinality" text-anchor="end" fill="#4060a0">0..*</text>
+  <text x="673" y="138" class="cardinality" text-anchor="start" fill="#4060a0">1</text>
+  <text x="673" y="375" class="cardinality" text-anchor="start" fill="#4060a0">0..*</text>
+  <text x="673" y="152" class="cardinality" text-anchor="start" fill="#4060a0">1</text>
+  <text x="747" y="526" class="cardinality" text-anchor="end" fill="#4060a0">0..*</text>
+  <text x="1031" y="124" class="cardinality" text-anchor="start" fill="#8e5626">1</text>
+  <text x="1105" y="295" class="cardinality" text-anchor="end" fill="#8e5626">0..*</text>
+  <text x="673" y="389" class="cardinality" text-anchor="start" fill="#4060a0">0..1</text>
+  <text x="747" y="540" class="cardinality" text-anchor="end" fill="#4060a0">0..*</text>
+  <text x="673" y="403" class="cardinality" text-anchor="start" fill="#4060a0">1</text>
+  <text x="747" y="315" class="cardinality" text-anchor="end" fill="#4060a0">0..*</text>
+  <text x="1031" y="315" class="cardinality" text-anchor="start" fill="#8e5626">1</text>
+  <text x="1105" y="309" class="cardinality" text-anchor="end" fill="#8e5626">0..*</text>
+  <text x="1389" y="124" class="cardinality" text-anchor="start" fill="#745298">1</text>
+  <text x="1389" y="295" class="cardinality" text-anchor="start" fill="#745298">0..*</text>
+  <text x="1389" y="309" class="cardinality" text-anchor="start" fill="#745298">1</text>
+  <text x="1463" y="124" class="cardinality" text-anchor="end" fill="#745298">0..*</text>
+  <text x="315" y="426" class="cardinality" text-anchor="start" fill="#267258">1</text>
+  <text x="389" y="389" class="cardinality" text-anchor="end" fill="#267258">0..*</text>
+</svg>
